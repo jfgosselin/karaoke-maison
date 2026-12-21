@@ -4,3 +4,4 @@ karaoke-keys.js
 *.wav
 *.raw
 __pycache__/
+.archify/

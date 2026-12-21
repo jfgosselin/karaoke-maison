@@ -1,6 +1,6 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Spicetify Karaoke
+# Karaoke Maison
 
 Turn the Spotify desktop app on a Mac into a home karaoke machine: a fullscreen karaoke
 screen for any song, the singer's voice removed live, and your microphone with reverb
@@ -90,6 +90,10 @@ Keys while the karaoke screen is open (full list in [CHEATSHEET.md](CHEATSHEET.m
 Without `novocals.swift` running, the screen works with the original song.
 
 ## How it works
+
+![Architecture: Spotify's sound goes through novocals.swift and Demucs to the speakers, 7 s later; the karaoke screen inside Spotify reads lyrics and photos and asks Demucs for the delay](assets/architecture.svg)
+
+Green is the music path. The screen starts each song 7 s early, during its countdown, and shows the lyrics 7 s late, so they meet at the speakers. Without `novocals.swift`, the delay is 0 and Spotify plays the original song directly.
 
 - `karaoke.js` runs inside Spotify. It reads the playback position on every screen frame
   and draws the lyrics. It asks `http://127.0.0.1:47800/delay` whether the voice removal is
