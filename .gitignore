@@ -1,0 +1,6 @@
+# Photo API keys: never commit
+karaoke-keys.js
+.DS_Store
+*.wav
+*.raw
+__pycache__/
